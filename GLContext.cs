@@ -53,7 +53,7 @@ internal sealed unsafe class GLContext : IDisposable
                 throw new InvalidOperationException($"OpenGL 3.3 is required; the graphics driver offers {Version}.");
 
             // Vsync. The function belongs to the context, so it is looked up only now.
-            var swapInterval = (delegate* unmanaged[Stdcall]<int, int>)Native.wglGetProcAddress("wglSwapIntervalEXT");
+            var swapInterval = (delegate* unmanaged[Stdcall]<int, int>)GetProcAddress("wglSwapIntervalEXT");
             if (swapInterval != null)
                 swapInterval(1);
         }
@@ -105,8 +105,8 @@ internal sealed unsafe class GLContext : IDisposable
                 {
                     if (!Native.wglMakeCurrent(dc, context))
                         return default;
-                    var functions = (Native.wglGetProcAddress("wglChoosePixelFormatARB"),
-                                     Native.wglGetProcAddress("wglCreateContextAttribsARB"));
+                    var functions = (GetProcAddress("wglChoosePixelFormatARB"),
+                                     GetProcAddress("wglCreateContextAttribsARB"));
                     Native.wglMakeCurrent(0, 0);
                     return functions;
                 }
